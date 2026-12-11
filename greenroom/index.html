@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenroom: join the waitlist</title>
+<meta name="description" content="Greenroom turns your iPhone into the camera for Zoom, FaceTime and any Mac app, with a green-screen key clean enough that nobody can tell. Join the waitlist.">
+<meta property="og:title" content="Greenroom: join the waitlist">
+<meta property="og:description" content="Your iPhone as your Mac's camera, with a green screen nobody can spot.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zincplusplus.com/greenroom/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Greenroom: me on a green screen, and the same shot in a penthouse">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#00b140,#062b17);--ink:light-dark(#04180c,#e9fbe9);--card:light-dark(#ffffff,#0d3d22);--accent:#ff4f8b;--muted:light-dark(#0b3d1f,#a6d9b4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+main{width:100%;max-width:1040px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:28px}.pic{order:-1;margin-bottom:28px}button{flex:1 1 auto}}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;margin:0 0 20px}
+.brand i{width:14px;height:14px;border-radius:4px;background:var(--accent)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+p{margin:0 0 24px;max-width:34em;color:var(--muted)}
+form{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);padding:8px;border-radius:16px;box-shadow:0 10px 30px #0003}
+input[type=email]{flex:1 1 200px;font:inherit;font-size:16px;border:0;background:transparent;color:var(--ink);padding:12px 14px;min-height:48px;border-radius:10px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 22px;min-height:48px;background:var(--ink);color:var(--bg);cursor:pointer;flex:0 0 auto}
+button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+#msg{min-height:1.5em;margin:12px 4px 0;font-size:15px;font-weight:600}
+.done form{display:none}
+small{display:block;margin-top:18px;font-size:14px;color:var(--muted)}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+figure{margin:0;position:relative}
+.pic figure:last-child{transform:translateY(28px)}
+img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 20px 40px #0004}
+figcaption{position:absolute;left:10px;bottom:10px;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="brand"><i></i>Greenroom</div>
+    <h1>Your iPhone is the best webcam you own.</h1>
+    <p>Greenroom makes your iPhone the camera for Zoom, FaceTime and any Mac app. Hang a green screen behind you and it puts you in a room so convincingly that nobody on the call can tell.</p>
+    <form id="f" novalidate>
+      <label class="hp" aria-hidden="true">Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+      <button id="go" type="submit">Join the waitlist</button>
+    </form>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <small>One email when it's ready. No spam.</small>
+  </section>
+
+  <div class="pic">
+    <figure><img src="before.jpg" width="640" height="800" alt="Me in front of a green screen, filmed on an iPhone"><figcaption>Your iPhone sees</figcaption></figure>
+    <figure><img src="after.jpg" width="640" height="800" alt="The same shot with the green screen replaced by a penthouse with a city view"><figcaption>Your call sees</figcaption></figure>
+  </div>
+</main>
+
+<script>
+{
+  // Your Google Sheet's web app URL (see sheet-script.gs), ending in /exec.
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxq4tq5e1HMwEfMWyRWFNF8nh4SgLXdASjTy-sPjdTRm-VC1fX7JizWZSOeEXv0YwkU/exec";
+
+  const f = document.getElementById("f"), msg = document.getElementById("msg"),
+        go = document.getElementById("go"), email = document.getElementById("email");
+
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!email.checkValidity()) { msg.textContent = "That email doesn't look right."; email.focus(); return; }
+    if (!SHEET_URL) { msg.textContent = "The form isn't connected yet: set SHEET_URL in the page."; return; }
+    go.disabled = true; msg.textContent = "Adding you…";
+    try {
+      const r = await fetch(SHEET_URL, { method: "POST", body: new URLSearchParams(new FormData(f)) });
+      const res = await r.json();
+      if (!res.ok) throw new Error(res.error);
+      document.body.classList.add("done");
+      msg.textContent = "You're on the list. We'll email you when it's ready.";
+    } catch {
+      msg.textContent = "Couldn't add you just now. Please try again.";
+    } finally { go.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>

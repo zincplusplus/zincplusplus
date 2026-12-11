@@ -11,6 +11,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy("robots.txt");
+  // Standalone pages, copied as-is (not run through templates)
+  eleventyConfig.addPassthroughCopy("greenroom");
 
   // Add plugins
   eleventyConfig.addPlugin(pluginRss);
